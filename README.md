@@ -22,7 +22,15 @@ Back to the stock bar any time:
 
 `on` and `off` only change `bar.id` and `disabledPlugins` in `~/.config/omarchy/shell.json`, and `on` remembers what was there before so `off` puts it back. `scripts/dankshell status` shows which bar is on.
 
-To update: `git pull` in the clone, then `scripts/dankshell install` and `omarchy restart shell`.
+### Update
+
+Pull the new code, copy it in, and restart the shell:
+
+```sh
+cd ~/DankShell && git pull && scripts/dankshell install && omarchy restart shell
+```
+
+Your settings in `~/.config/dankshell/` are kept. If you cloned somewhere else, swap `~/DankShell` for that folder.
 
 ### Optional extras
 
@@ -93,7 +101,7 @@ IPC for scripts and testing: `qs ipc -p /usr/share/omarchy/shell call dankshell 
 ## What's in it
 
 - **Center window** (`modules/center/`): opens as **Plugins** (puzzle button; every installed plugin: Running, Not running, Omarchy; use each right there: its page, its real dropdown placed in the window, Open for its own window, Turn on when off; `services/Installed.qml` + `scripts/plugins.py`), **Settings** (gear), or **Notifications / Sound**. `qs ipc -p /usr/share/omarchy/shell call dankshell plugins|settings|center <page>`.
-- **Settings** (`modules/settings/`, `config/SettingsList.js`, `services/Settings.qml`): sliders that reshape the island live; saved in `~/.config/dankshell/settings.json`.
+- **Settings** (`modules/settings/`, `config/SettingsList.js`, `services/Settings.qml`): sliders that reshape the island live; saved in `~/.config/dankshell/settings.json`. Appearance › **Games** hides the Game Mode tile and the Games button if you don't game on that computer. **Pure black island** only applies to dark themes; on a light theme the island takes the theme's background so its text and plugin dropdowns stay readable.
 - **Wallpapers** (`modules/island/WallpaperSwitcher.qml`): the island turns into a carousel. `... call dankshell walls`.
 - **Plugins tab + top row**: every plugin (your page plugins and every bar widget, via `services/WidgetHost.qml` + `config/Widgets.js`) is listed in the Center window's Plugins tab. Pin any of them (Pin button on its page, or Settings › Top row, where arrows set the order) and it joins the island's top row next to themes/wallpapers/settings: page plugins open inside the island like tabs, widgets show their real icon and dropdown. `omarchy-shell shell summon <id>` opens one. `... call dankshell widgets` lists what started.
 - **Date** under the dashboard clock opens the Journal.

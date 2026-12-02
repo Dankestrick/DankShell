@@ -17,8 +17,13 @@ QtObject {
   property color fg: "#cacccc"
   property color bg: "#101315"
 
+  // A light theme (bright background) can't sit on a pure black island: its
+  // text is dark, and plugin dropdowns draw light cards. So "Pure black" only
+  // applies to dark themes; light themes use their own background.
+  readonly property bool lightTheme: (0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b) > 0.5
+
   // ── 1. Surfaces ───────────────────────────────
-  property color surface: Settings.v.pureBlack ? "#000000" : bg  // the island itself (his is pure black)
+  property color surface: Settings.v.pureBlack && !lightTheme ? "#000000" : bg  // the island itself (his is pure black)
   property color edge: Qt.rgba(fg.r, fg.g, fg.b, Settings.v.outline ? 0.10 : 0) // faint outline so the black pill shows on dark windows
   property color surfaceRaised: Qt.rgba(fg.r, fg.g, fg.b, 0.07) // cards inside the island, one quiet step up from black
 

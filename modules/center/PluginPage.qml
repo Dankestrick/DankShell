@@ -62,7 +62,7 @@ Column {
       }
       // Turn on a plugin that's off (Omarchy's `plugin enable`).
       PillButton {
-        visible: !!page.plugin && !page.plugin.enabled && !page.plugin.firstParty
+        visible: !!page.plugin && !page.plugin.enabled && page.plugin.canDisable !== false
         icon: "power_settings_new"; label: "Turn on"
         onClicked: Installed.setEnabled(page.plugin.id, true)
       }

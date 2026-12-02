@@ -29,6 +29,7 @@ Singleton {
     pinned: ["pandora", "kraken", "gravastar", "iphone", "grokbots"],
     // Game page
     gameModeOnPlay: true,
+    showGames: true,   // Game Mode tile + Games button (off if you don't game here)
     gameDefaults: ({}),
     // Monitor pills: workspace slots per monitor while dragging a window over
     // its pill, e.g. { "DP-1": [1, 4, 7] }. A monitor not listed uses the
@@ -105,6 +106,7 @@ Singleton {
 
       property var pinned: ["pandora", "kraken", "gravastar", "iphone", "grokbots"]
       property bool gameModeOnPlay: true
+      property bool showGames: true
       property var gameDefaults: ({})
       property var monitorSpaces: ({})
       property var glance: []

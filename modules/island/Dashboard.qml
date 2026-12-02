@@ -110,7 +110,7 @@ Item {
     }
     Rectangle { visible: dash.pins.length > 0; width: 1; height: 16; anchors.verticalCenter: parent.verticalCenter; color: Theme.edge }
     HeaderButton { icon: "palette"; onClicked: dash.pageRequested("theme:" + Themes.current) }
-    HeaderButton { icon: "joystick"; onClicked: dash.pageRequested("game") }
+    HeaderButton { icon: "joystick"; visible: Settings.v.showGames; onClicked: dash.pageRequested("game") }
     HeaderButton { icon: "extension"; onClicked: dash.pageRequested("@plugins") }
     HeaderButton { icon: "settings"; onClicked: dash.pageRequested("@settings") }
     HeaderButton { icon: "power_settings_new"; onClicked: dash.pageRequested("@power") }

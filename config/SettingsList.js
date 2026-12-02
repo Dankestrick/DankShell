@@ -36,11 +36,12 @@ var SECTIONS = [
       { key: "closeDelay", label: "Wait before it shrinks back", min: 0, max: 1000, step: 10, unit: "ms" }
     ] },
   { key: "look", name: "Appearance", icon: "palette",
-    sub: "Colors, outline, clock and icons.",
-    words: "black color outline clock icon font weight fill look",
+    sub: "Colors, outline, clock, icons, and whether the games stuff shows.",
+    words: "black color outline clock icon font weight fill look games game mode steam hide",
     items: [
-      { key: "pureBlack", label: "Pure black island", sub: "Off = your theme's background color", icon: "contrast", kind: "switch" },
+      { key: "pureBlack", label: "Pure black island", sub: "Dark themes only. Off, or on a light theme, the island uses your theme's background color", icon: "contrast", kind: "switch" },
       { key: "outline", label: "Faint outline", sub: "Helps the island show on dark windows", icon: "border_outer", kind: "switch" },
+      { key: "showGames", label: "Games", sub: "The Game Mode tile and the Games button. Turn off if you don't game on this computer", icon: "sports_esports", kind: "switch" },
       { key: "iconFilled", label: "Solid icons", sub: "Off = outlined", icon: "format_paint", kind: "switch" },
       { key: "clockSize", label: "Clock size", min: 11, max: 20, step: 1, unit: "px" },
       { key: "iconWeight", label: "Icon weight", min: 100, max: 700, step: 100, unit: "" }

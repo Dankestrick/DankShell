@@ -39,6 +39,7 @@ Column {
     }
     ToggleTile {
       width: parent.tileWidth
+      visible: Settings.v.showGames
       icon: "sports_esports"
       title: "Game Mode"
       on: Toggles.gameMode

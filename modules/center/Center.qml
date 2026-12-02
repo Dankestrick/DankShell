@@ -350,7 +350,7 @@ PanelWindow {
                 width: parent.width
                 height: 38
                 radius: 19
-                color: here ? Theme.surfaceRaised : tap.containsMouse ? Qt.rgba(1, 1, 1, 0.03) : "transparent"
+                color: here ? Theme.surfaceRaised : tap.containsMouse ? Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.04) : "transparent"
                 Behavior on color { ColorAnimation { duration: Motion.ms(Motion.fade) } }
                 Rectangle {
                   id: dot
