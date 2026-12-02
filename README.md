@@ -65,6 +65,7 @@ Everything you change in DankShell is saved under `~/.config/dankshell/`. A few 
 | `git-installs.json` | git checkouts the Updates tab keeps an eye on: `{"roots": ["~/src"], "add": ["~/ComfyUI"], "skip": ["name"], "ownOwners": ["your-github-name"]}` |
 | `settings.json` → `monitorSpaces` | workspace slots per monitor for dragging a window onto a pill: `"monitorSpaces": {"DP-1": [1, 4, 7], "HDMI-A-1": [2, 5, 8]}`. Without it each pill shows the workspaces that monitor has open |
 | `launchers.json` | your own launch script for a Steam game, by app id: `{"271590": {"name": "Modded", "script": "~/bin/my-launch"}}` |
+| `gamemode-plugins` | bar plugins Game mode turns off while it's on and back on after, one plugin id per line (e.g. `io.github.qempexe.plume`) |
 
 Set `DANKSHELL_CAMERA` to a camera's name (as `v4l2-ctl --list-devices` prints it) to pick one when you have several.
 
@@ -96,7 +97,7 @@ IPC for scripts and testing: `qs ipc -p /usr/share/omarchy/shell call dankshell 
 - **Wallpapers** (`modules/island/WallpaperSwitcher.qml`): the island turns into a carousel. `... call dankshell walls`.
 - **Plugins tab + top row**: every plugin (your page plugins and every bar widget, via `services/WidgetHost.qml` + `config/Widgets.js`) is listed in the Center window's Plugins tab. Pin any of them (Pin button on its page, or Settings › Top row, where arrows set the order) and it joins the island's top row next to themes/wallpapers/settings: page plugins open inside the island like tabs, widgets show their real icon and dropdown. `omarchy-shell shell summon <id>` opens one. `... call dankshell widgets` lists what started.
 - **Date** under the dashboard clock opens the Journal.
-- **Game mode** (`scripts/gamemode on|off|toggle|status`): stay awake, notifications silenced, animations off, night light off, performance power profile; off puts each back. Tile on Home, or `... call dankshell gamemode`.
+- **Game mode** (`scripts/gamemode on|off|toggle|status`): stay awake, notifications silenced, animations off, night light off, performance power profile, plugins from `gamemode-plugins` paused; off puts each back. Tile on Home, or `... call dankshell gamemode`.
 - **Device button** in the dashboard top row (between wallpapers and plugins) opens the Device window on the last page you used there (Games, Camera, System, Sound, Notifications). **Right-click** anywhere in the Center window goes back to the dashboard (or just closes it when a key opened it).
 - **Keys** (in `~/.config/hypr/bindings.lua`, the "dankshell" block): Super+Alt+A dashboard, Super+N notifications, Super+U plugins, Super+Alt+I settings, Super+Alt+Y games. Same key again closes.
 - **Plugins window extras**: "All plugins" grid with live status (`services/Status.qml`), status in the sidebar, a Background group for service-only plugins, dropdowns get the whole right side.

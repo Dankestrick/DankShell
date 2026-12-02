@@ -5,6 +5,8 @@
 #   - Hyprland animations, blur and shadows off (more frames for the game)
 #   - night light off (true colors)
 #   - CPU power profile on performance
+#   - pauses the shell plugins listed in ~/.config/dankshell/gamemode-plugins
+#     (one plugin id per line), then turns them back on afterwards
 # Turning it off puts each one back the way it was before, so things you
 # already had on (like stay awake) stay on.
 #
@@ -22,6 +24,18 @@ anims() { omarchy-hyprland-toggle-enabled no-animations && echo 0 || echo 1; }
 night() { [[ $(omarchy toggle nightlight --status 2>/dev/null | jq -r .enabled) == true ]] && echo 1 || echo 0; }
 profile() { command -v powerprofilesctl >/dev/null && powerprofilesctl get 2>/dev/null || echo ""; }
 
+PAUSE_LIST="$HOME/.config/dankshell/gamemode-plugins"
+# Plugins from the pause list that are enabled right now.
+enabled_plugins() {
+  [[ -f $PAUSE_LIST ]] || return 0
+  local on id
+  on=$(omarchy plugin list --json 2>/dev/null | jq -r '.[] | select(.enabled) | .id')
+  while read -r id; do
+    id=${id%%#*}; id=${id//[[:space:]]/}
+    [[ -n $id ]] && grep -qxF "$id" <<<"$on" && echo "$id"
+  done <"$PAUSE_LIST"
+}
+
 turn_on() {
   is_on && return 0
   mkdir -p "$STATE_DIR"
@@ -32,6 +46,7 @@ turn_on() {
     echo "anims=$(anims)"
     echo "night=$(night)"
     echo "profile=$(profile)"
+    echo "plugins=\"$(enabled_plugins | tr '\n' ' ')\""
   } >"$SAVED"
   source "$SAVED"
 
@@ -41,6 +56,7 @@ turn_on() {
   [[ $anims == 1 ]] && omarchy-hyprland-toggle no-animations on >/dev/null
   [[ $night == 1 ]] && omarchy toggle nightlight >/dev/null
   [[ -n $profile && $profile != performance ]] && powerprofilesctl set performance 2>/dev/null
+  for id in ${plugins:-}; do omarchy plugin disable "$id" >/dev/null 2>&1; done
   omarchy-shell -q omarchy.indicators refresh 2>/dev/null
   return 0
 }
@@ -53,6 +69,7 @@ turn_off() {
   [[ $night == 1 && $(night) == 0 ]] && omarchy toggle nightlight >/dev/null
   [[ -n $profile && $(profile) != "$profile" ]] && powerprofilesctl set "$profile" 2>/dev/null
   [[ $dnd == 0 && $(dnd) == 1 ]] && omarchy toggle notification silencing >/dev/null
+  for id in ${plugins:-}; do omarchy plugin enable "$id" >/dev/null 2>&1; done
   rm -f "$SAVED"
   omarchy-shell -q omarchy.indicators refresh 2>/dev/null
   omarchy-notification-send -g 󰊴 "Game mode off" -t 2000 2>/dev/null
